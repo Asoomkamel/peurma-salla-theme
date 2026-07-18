@@ -39,3 +39,15 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 !.vscode/launch.json
 
 
+# Salla CLI generated folders
+Peurma*/
+Peurma
+
+# Build outputs
+public/
+node_modules/
+Peurma*/
+Peurma
+public/
+node_modules/
+
