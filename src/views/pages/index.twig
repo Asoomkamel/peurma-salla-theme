@@ -1,0 +1,123 @@
+{#
+| Variable         | Type       | Description                                                         |
+|------------------|------------|-----------------------------------------------------------------------|
+| page             | object     |                                                                     |
+| page.title       | string     | *could be html                                                      |
+| page.slug        | string     | ex: "cat.show"                                                      |
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+
+    {# ================= البانر الرئيسي (السلايدر) ================= #}
+    {% component 'home.enhanced-slider' with {
+        'position': 0,
+        'component': {
+            'slides': [
+                {
+                    'image': store.logo,
+                    'title': 'peurma بيورما',
+                    'description': 'متخصصون في الأجهزة المنزلية والإلكترونيات، نعمل دائماً لتوفير أفضل المنتجات والعلامات التجارية في السوق السعودي'
+                }
+            ]
+        }
+    } %}
+
+    {# ================= قسم: فلاتر المياه المنزلية ================= #}
+    <section class="category-section container py-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">فلاتر المياة المنزلية</h2>
+            <a href="{{ link('category/home-water-filters') }}" class="text-sm text-gray-500">عرض الكل</a>
+        </div>
+        {% component 'home.products-slider' with {
+            'position': 1,
+            'limit': 8,
+            'title': 'فلاتر المياة المنزلية',
+            'display_all_url': link('category/home-water-filters'),
+            'products': { 'source': 'category', 'source_value': ['1336215435'] }
+        } %}
+    </section>
+
+    {# ================= قسم الموثوقية (شهادة التجارة الإلكترونية) ================= #}
+    <section class="trust-section bg-gray-50 py-8 text-center">
+        <div class="container">
+            <h2 class="text-2xl font-bold mb-2">موثقين بالمركز السعودي للأعمال</h2>
+            <p class="mb-4">اطلب بأمآن من peurma بيورما</p>
+            <a href="https://eauthenticate.saudibusiness.gov.sa/certificate-details/0000211517" target="_blank" rel="noreferrer" class="btn btn-primary">تحقق الآن</a>
+        </div>
+    </section>
+
+    {# ================= قسم: برادات المياه ================= #}
+    <section class="category-section container py-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">برادات المياة</h2>
+            <a href="{{ link('category/water-coolers') }}" class="text-sm text-gray-500">عرض الكل</a>
+        </div>
+        {% component 'home.products-slider' with {
+            'position': 2,
+            'limit': 8,
+            'title': 'برادات المياة',
+            'display_all_url': link('category/water-coolers'),
+            'products': { 'source': 'category', 'source_value': ['1802454421'] }
+        } %}
+    </section>
+
+    {# ================= قسم: محطات التحلية المركزية ================= #}
+    <section class="category-section container py-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">محطات التحلية المركزية</h2>
+            <a href="{{ link('category/central-desalination') }}" class="text-sm text-gray-500">عرض الكل</a>
+        </div>
+        {% component 'home.products-slider' with {
+            'position': 3,
+            'limit': 8,
+            'title': 'محطات التحلية المركزية',
+            'display_all_url': link('category/central-desalination'),
+            'products': { 'source': 'category', 'source_value': ['529197210'] }
+        } %}
+    </section>
+
+    {# ================= قسم: دفع آمن ومتعدد ================= #}
+    <section class="payments-section container py-8 text-center">
+        <h2 class="text-2xl font-bold mb-6">دفع آمن ومتعدد</h2>
+        <salla-payments></salla-payments>
+    </section>
+
+    {# ================= قسم: قالوا عنا (آراء العملاء) ================= #}
+    {% component 'home.custom-testimonials' with {
+        'position': 4,
+        'component': {
+            'items': [
+                { 'name': 'عميل peurma بيورما', 'text': 'بكل فخر نسعد في خدمة اكثر من 40,125 عميل', 'stars': 5, 'avatar': 'images/placeholder.png' }
+            ]
+        }
+    } %}
+
+    {# ================= قسم مميزات المتجر ================= #}
+    {% component 'home.store-features' with {
+        'position': 5,
+        'items': [
+            { 'icon': 'sicon-people', 'title': '+40,000', 'text': 'عميل راضي' },
+            { 'icon': 'sicon-credit-card', 'title': 'دفع آمن', 'text': 'خيارات دفع متعددة' },
+            { 'icon': 'sicon-badge-discount', 'title': 'منتجات أصلية', 'text': 'ضمان الجودة 100%' },
+            { 'icon': 'sicon-clock', 'title': 'خبرة', 'text': 'فريق عمل متخصص' }
+        ]
+    } %}
+
+    {# ================= قسم: النشرة البريدية ================= #}
+    <section class="newsletter-section bg-gray-100 py-10 text-center">
+        <div class="container max-w-lg mx-auto">
+            <h3 class="font-bold text-xl mb-2">كن أول من يعرف!</h3>
+            <p class="text-sm mb-4">اشترك بنشرتنا البريدية ليصلك كل جديد من بيورما.</p>
+            <form action="/subscribe" method="POST" class="flex gap-2">
+                <input type="email" name="email" placeholder="بريدك الإلكتروني" required class="p-2 w-full rounded border">
+                <button type="submit" class="btn btn-primary">اشتراك</button>
+            </form>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="{{ 'home.js' | asset }}"></script>
+{% endblock %}

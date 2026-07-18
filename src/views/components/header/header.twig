@@ -1,0 +1,84 @@
+{#
+| Variable         | Type    | Description                     |
+|------------------|---------|---------------------------------|
+| cart             | object  |                                 |
+| cart.items_count | int     |                                 |
+| cart.total       | string  | Formatted total ex: "١٠٠ ر.س"   |
+#}
+{% set important_links = theme.settings.get('important_links') %}
+<header class="store-header">
+  {# Top Nav #}
+  <div class="top-navbar">
+    <div class="container flex justify-between">
+      <div class="flex-1 flex items-center gap-2">
+          {% if important_links %}
+            <salla-menu source="footer" topnav></salla-menu>
+          {% endif %}
+
+          <div class="header-buttons">
+              {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+                  <salla-localization-modal show-trigger></salla-localization-modal>
+              {% endif %}
+          </div>
+
+          {% if store.scope %}
+              <button class="btn--rounded-gray"
+                      onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
+                  <i class="sicon-location rtl:ml-1 ltr:mr-1"></i> {{ (store.scope.name is iterable ? store.scope.name[user.language.code]|default(store.scope.name|first) : store.scope.name) }}
+              </button>
+          {% endif %}
+
+          <div class="header-search flex-1">
+            <salla-search inline oval height="36"></salla-search>
+          </div>
+      </div>
+
+      <salla-contacts is-header></salla-contacts>
+    </div>
+  </div>
+
+  {# Main Nav #}
+  <div id="mainnav" class="main-nav-container shadow-default bg-white flex items-center">
+      <div class="inner bg-inherit w-full">
+          <div class="container">
+              <div class="flex items-stretch justify-between relative">
+                  <div class="flex items-center">
+                      <a class="lg:hidden mburger mburger--collapse leading-none rtl:ml-4 ltr:mr-4" href="#mobile-menu" aria-label="Open-menu">
+                        <i class="sicon-menu text-primary text-2xl"></i>
+                      </a>
+
+                      {# الشعار واسم المتجر #}
+                      <a class="navbar-brand flex items-center gap-3" href="{{ store.url }}">
+                          <img fetchpriority="high" width="64" height="64" loading="eager" src="{{ store.logo|cdn(175) }}" alt="peurma بيورما">
+                          {% if is_page('index') %}
+                            <h1 class="text-xl font-bold text-primary m-0">peurma بيورما</h1>
+                          {% else %}
+                            <h2 class="text-xl font-bold text-primary m-0">peurma بيورما</h2>
+                          {% endif %}
+                      </a>
+
+                      {# القائمة الرئيسية - تصنيفات المتجر #}
+                      <nav class="main-navigation hidden lg:block rtl:mr-8 ltr:ml-8">
+                          <ul class="flex gap-5 items-center">
+                              <li><a href="{{ link('category/spare-parts') }}">الفلاتر وقطع الغيار</a></li>
+                              <li><a href="{{ link('category/home-water-filters') }}">فلاتر المياه المنزلية</a></li>
+                              <li><a href="{{ link('category/central-desalination') }}">محطات التحلية المركزية</a></li>
+                              <li><a href="{{ link('category/restaurant-water-filters') }}">فلاتر مياه للمطاعم والكافيهات</a></li>
+                              <li><a href="{{ link('category/water-coolers') }}">برادات مياه</a></li>
+                              <li><a href="{{ link('category/air-purifiers') }}">فلاتر تنقية الهواء</a></li>
+                              <li><a href="{{ link('category/accessories') }}">اكسسوارات</a></li>
+                          </ul>
+                      </nav>
+                      <custom-main-menu class="lg:hidden"></custom-main-menu>
+                  </div>
+                  <div class="flex items-center justify-end my-2.5">
+                      <salla-user-menu avatar-only show-header show-trigger></salla-user-menu>
+                      <salla-cart-summary class="ml-4 rtl:ml-[unset] rtl:mr-4">
+                        <i slot="icon" class="header-btn__icon icon sicon-shopping-bag"></i>
+                      </salla-cart-summary>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</header>

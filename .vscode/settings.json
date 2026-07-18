@@ -1,0 +1,65 @@
+{
+  "files.associations": {
+    "*.twig": "twig",
+    "*.scss": "scss",
+    "*.css": "css"
+  },
+  "emmet.triggerExpansionOnTab": true,
+  "emmet.showSuggestionsAsSnippets": true,
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.rulers": [120],
+  "[twig]": {
+    "editor.defaultFormatter": "salla.salla-theme-snippets"
+  },
+  "[scss]": {
+    "editor.defaultFormatter": "mrmlnc.vscode-scss"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "tailwindCSS.experimental.classRegex": [
+    ["class\\s*=\\s*[\"'`]([^\"'`]*).*?[\"'`]", "([^\\s]*)"],
+    ["salla-slider[\\s\\S]*?slider-config='([\\s\\S]*?)'", "(?:\\\")([^\\s]*)(?:\\\")"]
+  ],
+  "tailwindCSS.includeLanguages": {
+    "twig": "html"
+  },
+  "tailwindCSS.experimental.configFile": "./tailwind.config.js",
+  "salla.theme.rtl": true,
+  "salla.theme.language": "ar",
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/public/*.js": true,
+    "**/public/*.css": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/public/**": true
+  },
+  "workbench.colorCustomizations": {
+    "terminal.background": "#131212",
+    "terminal.foreground": "#dddad6",
+    "terminal.ansiBlack": "#1D2021",
+    "terminal.ansiBrightBlack": "#fc7100",
+    "terminal.ansiBrightBlue": "#0D6678",
+    "terminal.ansiBrightCyan": "#8BA59B",
+    "terminal.ansiBrightGreen": "#237e02",
+    "terminal.ansiBrightMagenta": "#8F4673",
+    "terminal.ansiBrightRed": "#FB543F",
+    "terminal.ansiBrightWhite": "#FDF4C1",
+    "terminal.ansiBrightYellow": "#FAC03B",
+    "terminal.ansiBlue": "#00a1f9",
+    "terminal.ansiCyan": "#8BA59B",
+    "terminal.ansiGreen": "#95C085",
+    "terminal.ansiMagenta": "#8F4673",
+    "terminal.ansiRed": "#FB543F",
+    "terminal.ansiWhite": "#A89984",
+    "terminal.ansiYellow": "#FAC03B"
+  }
+}

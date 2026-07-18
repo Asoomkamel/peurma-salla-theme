@@ -1,0 +1,20 @@
+{
+  "recommendations": [
+    "salla.salla-cli",
+    "salla.salla-theme-snippets",
+    "salla.salla-icons",
+    "bmewburn.vscode-intelephense-client",
+    "bradlc.vscode-tailwindcss",
+    "csstools.postcss",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "stylelint.vscode-stylelint",
+    "mrmlnc.vscode-scss",
+    "formulahendry.auto-rename-tag",
+    "naumovs.color-highlight",
+    "mikestead.color-highlight",
+    "eamodio.gitlens",
+    "editorconfig.editorconfig"
+  ],
+  "unwantedRecommendations": []
+}
